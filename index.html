@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dog Paradise | Peluquería Canina en Benissa</title>
+    <meta name="description" content="Dog Paradise es tu peluquería canina en Benissa. Especialistas en perros nerviosos, trato cariñoso y ambiente relajante. ¡Reserva tu cita!">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #E63946;
+            --primary-hover: #d62839;
+            --text-dark: #1d3557;
+            --text-light: #f1faee;
+            --bg-light: #f8f9fa;
+            --bg-white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Reusable Components */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--text-light);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(230, 57, 70, 0.4);
+            color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--bg-white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(29, 53, 87, 0.7), rgba(29, 53, 87, 0.8)), url('images/header.png') center/contain no-repeat;
+            background-color: var(--text-dark); /* Fallback */
+            color: var(--text-light);
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero h1 {
+            color: var(--text-light);
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease 0.3s backwards;
+            color: rgba(255,255,255,0.9);
+        }
+
+        .hero .btn {
+            animation: zoomIn 1s ease 0.6s backwards;
+        }
+
+        /* Services Section */
+        .services {
+            background-color: var(--bg-white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: var(--bg-light);
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-color: rgba(230, 57, 70, 0.2);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            background-color: #e0e0e0;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+
+
+        /* Reviews Section */
+        .reviews {
+            background-color: var(--text-dark);
+            color: var(--text-light);
+        }
+
+        .reviews .section-title {
+            color: var(--text-light);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .review-card {
+            background-color: rgba(255,255,255,0.05);
+            padding: 2.5rem 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .review-card:hover {
+            transform: translateY(-5px);
+            background-color: rgba(255,255,255,0.08);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .review-text {
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            position: relative;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.9);
+        }
+
+
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-info h4 {
+            color: var(--text-light);
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .stars {
+            color: #FFD700;
+            font-size: 1rem;
+            margin-top: 5px;
+        }
+
+        .google-captures-wrapper {
+            background-color: rgba(255,255,255,0.02);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .google-captures-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .google-captures-title i {
+            color: #4285F4; /* Google Blue */
+        }
+
+        .google-captures {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            padding-bottom: 1rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) rgba(255,255,255,0.1);
+        }
+
+        .google-captures::-webkit-scrollbar {
+            height: 8px;
+        }
+        .google-captures::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+        }
+        .google-captures::-webkit-scrollbar-thumb {
+            background-color: var(--primary);
+            border-radius: 4px;
+        }
+
+        .capture-item {
+            flex: 0 0 350px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .capture-item:hover {
+            transform: scale(1.02);
+        }
+
+        .capture-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            background-color: #fff;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #112233;
+            color: var(--text-light);
+            padding: 5rem 0 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+            text-align: left;
+            padding: 0 2rem;
+        }
+
+        .footer-section h4 {
+            color: var(--text-light);
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .footer-section h4::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 3px;
+            background-color: var(--primary);
+            margin-top: 12px;
+            border-radius: 2px;
+        }
+
+        .footer-section p {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.2rem;
+            opacity: 0.85;
+            line-height: 1.5;
+        }
+        
+        .footer-section i {
+            font-size: 1.2rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .location-notice {
+            margin-top: 15px !important;
+            font-weight: 600;
+            color: var(--primary) !important;
+            opacity: 1 !important;
+            display: inline-block !important;
+            padding: 5px 12px;
+            border-radius: 4px;
+            background-color: rgba(230, 57, 70, 0.1);
+            border: 1px solid rgba(230, 57, 70, 0.3);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            opacity: 0.6;
+            font-size: 0.95rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes zoomIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Fluid Adjustments */
+        .hero h1 { font-size: clamp(2.5rem, 8vw, 4rem); }
+        .hero p { font-size: clamp(1rem, 3vw, 1.2rem); padding: 0 1rem; }
+        .section-title { font-size: clamp(2rem, 5vw, 2.5rem); }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            color: var(--primary);
+            cursor: pointer;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle { display: block; }
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-white);
+                flex-direction: column;
+                gap: 0;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-10px);
+                transition: all 0.3s ease;
+            }
+            .nav-links.active {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+            .nav-links li { width: 100%; text-align: center; }
+            .nav-links a {
+                display: block;
+                padding: 1.2rem;
+                border-top: 1px solid rgba(0,0,0,0.05);
+            }
+            .hero {
+                background-size: cover !important;
+            }
+            section { padding: 4rem 0; }
+            .container { padding: 0 1.5rem; }
+            .footer-content { gap: 2rem; }
+        }
+        
+        @media (max-width: 480px) {
+            .hero { padding-top: 100px; }
+            .btn { width: 100%; max-width: 300px; padding: 1rem; }
+            .service-card { padding: 2rem 1.5rem; }
+            .review-card { padding: 2rem 1.5rem; }
+            .capture-item { flex: 0 0 280px; }
+        }
+    </style>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header id="main-header">
+        <nav>
+            <div class="logo">
+                <img src="images/logo.png" alt="Dog Paradise Logo" style="height: 50px; width: auto;">
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#opiniones">Opiniones</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="inicio">
+            <div class="container">
+                <h1>Dog Paradise</h1>
+                <p>Tu peluquería canina en Benissa. Especialistas en perros nerviosos, ofrecemos un ambiente relajante, trato cariñoso y la mejor relación calidad-precio.</p>
+                <a href="#contacto" class="btn">Reserva su Cita Ahora</a>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="servicios" class="services">
+            <div class="container">
+                <h2 class="section-title">Nuestros Servicios</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <i class="fa-solid fa-heart service-icon"></i>
+                        <h3>Paciencia para Perros Nerviosos</h3>
+                        <p>Nuestro servicio estrella. Nos tomamos el tiempo necesario para que tu perro se sienta seguro. Jose ama a los animales y les ofrece un trato cariñoso libre de estrés.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fa-solid fa-scissors service-icon"></i>
+                        <h3>Corte Superior</h3>
+                        <p>Servicio de primera clase, muy atento y con un corte superior adaptado a la raza y necesidades de tu mascota. Un verdadero profesional a tu disposición.</p>
+                    </div>
+                    <div class="service-card">
+                        <i class="fa-solid fa-bath service-icon"></i>
+                        <h3>Baño y Spa Relajante</h3>
+                        <p>Hacemos que tu perro disfrute de su baño y se porte de maravilla. Usamos los mejores productos para cuidar de su piel y pelaje en un ambiente 100% relajante.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="galeria" class="gallery" style="background-color: var(--bg-light);">
+            <div class="container">
+                <h2 class="section-title">Nuestras Instalaciones</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="images/store.png" alt="Instalaciones Dog Paradise">
+
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/store_2.png" alt="Peluquería canina Dog Paradise">
+
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/logo_and_dog.png" alt="Dog Paradise Mascotas">
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section id="opiniones" class="reviews">
+            <div class="container">
+                <h2 class="section-title">Opiniones de nuestros clientes</h2>
+                
+                <div class="reviews-grid">
+                    <!-- Reseña 1 -->
+                    <div class="review-card">
+                        <p class="review-text">"Todo un acierto haber encontrado en Benissa una peluquería de mascotas de esta categoría. Jose no solo es un profesional 'como la copa de un pino' sino que demuestra una gran predisposición para hacernos sentir muy tranquilos al dejar a nuestra mascota."</p>
+                        <div class="review-author">
+                            <div class="author-info">
+                                <h4>Armando Lopez Cerrada</h4>
+                                <div class="stars">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reseña 2 -->
+                    <div class="review-card">
+                        <p class="review-text">"El mejor sitio al que he llevado a mi labradora para que la bañaran. Quince días después su pelo seguía brillando. Además, excelente trato y precio asequible. Lo recomiendo totalmente."</p>
+                        <div class="review-author">
+                            <div class="author-info">
+                                <h4>Angelines Hernandez</h4>
+                                <div class="stars">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Reseña 3 -->
+                    <div class="review-card">
+                        <p class="review-text">"Jose es un amor con los perros y un gran profesional en su trabajo. A mi perra Odra le ha cambiado la vida, sale feliz de sus sesiones."</p>
+                        <div class="review-author">
+                            <div class="author-info">
+                                <h4>Eva Valles</h4>
+                                <div class="stars">
+                                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer / Contact -->
+    <footer id="contacto">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Dog Paradise</h4>
+                <p>La mejor peluquería canina de la Costa Blanca. Brindamos un excelente servicio con una relación calidad-precio inmejorable para el cuidado de tu mascota.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contacto</h4>
+                <p><i class="fa-solid fa-phone" style="color: var(--primary)"></i> <a href="tel:+34679000865">+34 679 000 865</a></p>
+                <p><i class="fa-brands fa-whatsapp" style="color: var(--primary)"></i> <a href="https://wa.me/34679000865" target="_blank">Reserva por WhatsApp</a></p>
+                <p><i class="fa-brands fa-instagram" style="color: var(--primary)"></i> <a href="https://www.instagram.com/dogparadisebenissa/" target="_blank">@dogparadisebenissa</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>Ubicación</h4>
+                <a href="https://maps.app.goo.gl/MHqUKnmAL78hfxuF9" target="_blank" style="color: inherit; text-decoration: none;">
+                    <p><i class="fa-solid fa-location-dot" style="color: var(--primary)"></i> Av. País Valencià 32</p>
+                    <p style="padding-left: 32px;">03720 Benissa, Alicante</p>
+                </a>
+                <p class="location-notice"><i class="fa-solid fa-circle-exclamation" style="color: inherit"></i> ¡Nos hemos trasladado a esta nueva dirección!</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Dog Paradise. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- JS Scripts -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+        const navItems = document.querySelectorAll('.nav-links a');
+
+        mobileMenu.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = mobileMenu.querySelector('i');
+            if(navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = mobileMenu.querySelector('i');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            });
+        });
+
+        // Nav background change on scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('main-header');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+                header.style.padding = '0.5rem 0';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.05)';
+                header.style.padding = '0';
+            }
+        });
+    </script>
+</body>
+</html>
